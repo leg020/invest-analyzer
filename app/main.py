@@ -22,8 +22,8 @@ def main():
         min_months_to_maturity=3,
 
         # Фильтр по купонному доходу
-        min_coupon=Decimal('12'),
-        max_coupon=Decimal('24'),
+        min_coupon=Decimal('14'),
+        max_coupon=Decimal('28'),
 
         only_buy_available=True,
 

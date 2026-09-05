@@ -15,9 +15,10 @@ class TInvestClient:
     def __init__(self):
         Settings.validate()
         self._token = Settings.TINVEST_TOKEN
+        self.TARGET_HOST = "invest-public-api.tbank.ru"
 
     def get_bonds(self):
-        with Client(self._token) as client:
+        with Client(self._token, target=self.TARGET_HOST) as client:
             response = client.instruments.bonds(
                 instrument_status=InstrumentStatus.INSTRUMENT_STATUS_BASE
             )
