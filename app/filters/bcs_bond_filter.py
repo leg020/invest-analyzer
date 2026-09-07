@@ -92,6 +92,36 @@ class BondFilterBuilder:
 
         return self
 
+    def by_coupon_type(self, coupon_types) -> "BondFilterBuilder":
+        """Фильтр по типу купона (поле couponTypeName).
+
+        Принимает либо строку (например, 'Постоянный'),
+        либо список строк (например, ['Постоянный', 'Плавающий']).
+        """
+        if not coupon_types:
+            return self
+
+        # Переводим входные данные в список строк в нижнем регистре для надежности
+        if isinstance(coupon_types, str):
+            target_types = [coupon_types.lower()]
+        else:
+            target_types = [t.lower() for t in coupon_types]
+
+        self._bonds = [
+            b for b in self._bonds
+            if b.couponTypeName and b.couponTypeName.lower() in target_types
+        ]
+        return self
+
+    def by_amortization(self, has_amortization: bool) -> "BondFilterBuilder":
+        """Фильтр по наличию амортизации долга (поле amortisedMty).
+
+        :param has_amortization: True — только с амортизацией, False — только без неё.
+        """
+        if has_amortization is not None:
+            self._bonds = [b for b in self._bonds if b.amortisedMty == has_amortization]
+        return self
+
     def execute(self):
         """Финальный метод: завершает цепочку и возвращает итоговый узкий список."""
         return self._bonds

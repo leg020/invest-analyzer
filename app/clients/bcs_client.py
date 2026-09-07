@@ -8,7 +8,7 @@ class BcsClient(BcsAutorization):
         super(BcsClient, self).__init__()
 
     def get_instruments_by_type(self, type, size=50, page=0):
-        self.get_token()
+        # self.get_token()
         headers = {
             'Accept': 'application/json',
             'Authorization': f'{self.token_type} {self.access_token}'
