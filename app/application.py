@@ -37,5 +37,7 @@ filter_bonds = BondRepository.filter()\
     .by_coupon_type("Постоянный")\
     .execute()
 
+
+print(f'Номер | Название | Куп. дох. | Кол-во куп. в год | Рейтинг | Див. дох.')
 for row in filter_bonds:
-    print(f'{row.isin} - {row.displayName} - {row.faceValue} {row.tradingCurrency} - {row.couponRate} - {row.creditRating}')
+    print(f'{row.isin} - {row.displayName} - {row.couponRate} - {row.couponsPerYear} - {row.creditRating} - {row.dividendYield}')
